@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Doctor Action -->
+    <record id="action_hospital_doctor" model="ir.actions.act_window">
+        <field name="name">Doctors</field>
+        <field name="res_model">hospital_system.doctor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_hospital_system_root"
+              name="Hospital System"
+              sequence="10"/>
+
+    <!-- Doctor Submenu -->
+    <menuitem id="menu_hospital_doctor"
+              name="Doctors"
+              parent="menu_hospital_system_root"
+              action="action_hospital_doctor"
+              sequence="1"/>
+
+</odoo>
