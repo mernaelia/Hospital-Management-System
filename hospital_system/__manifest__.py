@@ -18,9 +18,7 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'mail'],
-
-    'application': True,
+    'depends': ['base', 'account','mail'],
 
     # always loaded
     'data': [
@@ -33,4 +31,6 @@ Long description of module's purpose
     'demo': [
         'demo/demo.xml',
     ],
+    'application': True,
+    'installable': True,
 }
