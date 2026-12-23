@@ -1,2 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_doctor_user,doctor.user,model_hospital_system_doctor,,1,1,1,1
+access_hospital_system_hospital_system,hospital_system.hospital_system,model_hospital_system_hospital_system,base.group_user,1,1,1,1
+
+access_hospital_system_patient,hospital_system.patient,model_hospital_system_patient,base.group_user,1,1,1,1
+access_hospital_admission,hospital.admission,model_hospital_system_admission,base.group_user,1,1,1,1
