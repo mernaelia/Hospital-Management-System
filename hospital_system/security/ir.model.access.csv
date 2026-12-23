@@ -1,2 +1,2 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_hospital_system_hospital_system,hospital_system.hospital_system,model_hospital_system_hospital_system,base.group_user,1,1,1,1
+access_hospital_system_billing,hospital_system.billing,model_hospital_system_billing,,1,1,1,1
