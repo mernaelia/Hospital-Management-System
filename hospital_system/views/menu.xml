@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Doctor Action -->
+    <!-- Actions -->
     <record id="action_hospital_doctor" model="ir.actions.act_window">
         <field name="name">Doctors</field>
         <field name="res_model">hospital_system.doctor</field>
         <field name="view_mode">tree,form</field>
     </record>
 
-    <!-- Main Menu -->
-    <menuitem id="menu_hospital_system_root"
-              name="Hospital System"
-              sequence="10"/>
 
-    <!-- Doctor Submenu -->
-    <menuitem id="menu_hospital_doctor"
-              name="Doctors"
-              parent="menu_hospital_system_root"
-              action="action_hospital_doctor"
-              sequence="1"/>
+
+    <record id="action_hospital_invoices" model="ir.actions.act_window">
+        <field name="name">Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="account.view_out_invoice_tree"/>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('is_hospital_bill', '=', True)]</field>
+        <field name="context">{'default_move_type': 'out_invoice', 'default_is_hospital_bill': True}</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_hospital_system_root" name="Hospital System" sequence="10"/>
+    <menuitem id="menu_hospital_doctor" name="Doctors" parent="menu_hospital_system_root" action="action_hospital_doctor" sequence="1"/>
+    <menuitem id="menu_hospital_invoice" name="Invoices" parent="menu_hospital_system_root" action="action_hospital_invoices" sequence="5"/>
 
 </odoo>

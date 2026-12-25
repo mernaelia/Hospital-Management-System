@@ -16,6 +16,7 @@ Long description of module's purpose
     # for the full list
     'category': 'Uncategorized',
     'version': '0.1',
+    'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly
     'depends': ['base', 'account','mail'],
@@ -26,6 +27,7 @@ Long description of module's purpose
         'views/views.xml',
         'views/templates.xml',
         'views/menu.xml',
+        'views/billing_menu.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
