@@ -30,6 +30,8 @@ Long description of module's purpose
         'views/templates.xml',
         'views/surgery_views.xml',
         'views/menu.xml',
+        'views/patient_view.xml',
+        'data/patients_sequence.xml',
         'data/appointment_sequence.xml',
         'views/appointment_views.xml',
          'views/billing_menu.xml',
