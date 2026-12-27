@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Main Menu -->
     <menuitem id="menu_hospital_root"
-              name="Hospital System"
-              sequence="10"
-            />
+              name="Hospital"/>
+
+    <menuitem id="menu_hospital_surgery"
+              name="Surgeries"
+              parent="menu_hospital_root"
+              action="action_hospital_surgery"/>
 
 </odoo>
