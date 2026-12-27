@@ -32,6 +32,7 @@ Long description of module's purpose
         'views/menu.xml',
         'data/appointment_sequence.xml',
         'views/appointment_views.xml',
+         'views/billing_menu.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
