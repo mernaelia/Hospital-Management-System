@@ -19,20 +19,25 @@ Long description of module's purpose
     'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'account','mail'],
+    'depends': ['base', 'account','mail','portal','website'],
 
     # always loaded
     'data': [
         'security/ir.model.access.csv',
+        'data/doctor_sequence.xml',
         'data/surgery_doctor_email_template.xml',
         'data/surgery_patient_email_template.xml',
+        'wizard/surgery_details_wizard_views.xml',
         'views/views.xml',
         'views/templates.xml',
+        'views/portal_templates.xml',
         'views/surgery_views.xml',
+        'views/doctor_views.xml',
+        'views/res_users_views.xml',
         'views/menu.xml',
         'data/appointment_sequence.xml',
         'views/appointment_views.xml',
-         'views/billing_menu.xml',
+        'views/billing_menu.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
