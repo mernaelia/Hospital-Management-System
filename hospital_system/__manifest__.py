@@ -30,6 +30,8 @@ Long description of module's purpose
         'views/templates.xml',
         'views/surgery_views.xml',
         'views/menu.xml',
+        'data/appointment_sequence.xml',
+        'views/appointment_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
