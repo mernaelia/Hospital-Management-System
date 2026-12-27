@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <menuitem id="menu_hospital_root"
+              name="Hospital"/>
+
+    <menuitem id="menu_hospital_surgery"
+              name="Surgeries"
+              parent="menu_hospital_root"
+              action="action_hospital_surgery"/>
     <!-- Actions -->
     <record id="action_hospital_doctor" model="ir.actions.act_window">
         <field name="name">Doctors</field>

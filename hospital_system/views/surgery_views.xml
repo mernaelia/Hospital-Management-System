@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_surgery_tree" model="ir.ui.view">
+        <field name="name">hospital_system_surgery.tree</field>
+        <field name="model">hospital_system.surgery</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="surgery_name"/>
+                <field name="surgery_type"/>
+                <field name="surgery_date"/>
+                <field name="start_time" widget="float_time"/>
+                <field name="duration"/>
+                <field name="end_datetime"/>
+                <field name="status" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Surgery Search View -->
+    <record id="view_surgery_search" model="ir.ui.view">
+        <field name="name">hospital_system.surgery.search</field>
+        <field name="model">hospital_system.surgery</field>
+        <field name="arch" type="xml">
+            <search string="Search Surgeries">
+
+                <field name="surgery_name"/>
+
+                <separator/>
+
+                <filter string="Scheduled"
+                        name="scheduled"
+                        domain="[('status', '=', 'scheduled')]"/>
+
+                <filter string="In Progress"
+                        name="in_progress"
+                        domain="[('status', '=', 'in_progress')]"/>
+
+                <filter string="Completed"
+                        name="completed"
+                        domain="[('status', '=', 'completed')]"/>
+
+                <filter string="Cancelled"
+                        name="cancelled"
+                        domain="[('status', '=', 'cancelled')]"/>
+
+                <separator/>
+                
+                <filter name="today" string="Today"
+                    domain="[('surgery_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+            <filter name="by_date" string="Surgery Date" date="surgery_date"/>
+
+
+            <separator/>
+                <group expand="0" string="Group By">
+                <filter name="group_type" string="Surgery Type"
+                        context="{'group_by': 'surgery_type'}"/>
+                <filter name="group_status" string="Status"
+                        context="{'group_by': 'status'}"/>
+                <filter name="group_date" string="Date"
+                        context="{'group_by': 'surgery_date'}"/>
+            </group>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_surgery_form" model="ir.ui.view">
+        <field name="name">hospital_system_surgery.form</field>
+        <field name="model">hospital_system.surgery</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start"
+                            string="Start"
+                            type="object"
+                            class="btn-primary"
+                            invisible="status != 'scheduled'"/>
+
+                    <button name="action_complete"
+                            string="Complete"
+                            type="object"
+                            class="btn-primary"
+                            invisible="status != 'in_progress'"/>
+
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            invisible="status not in ('scheduled', 'in_progress')"/>
+
+                    <button name="action_reschedule"
+                            string="Reschedule"
+                            type="object"
+                            invisible="status != 'cancelled'"/>
+
+                    <field name="status"
+                           widget="statusbar"
+                           statusbar_visible="scheduled,in_progress,completed"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="surgery_name"
+                                   placeholder="Surgery Name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="surgery_type"/>
+                            <field name="surgery_date"/>
+                        </group>
+
+                        <group>
+                            <field name="start_time" widget="float_time"/>
+                            <field name="duration"/>
+                            <field name="end_datetime"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="cancellation_reason"
+                               invisible="status == 'completed'"
+                               readonly="status == 'cancelled'"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                    
+                <!-- Chatter -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+        
+
+    <!-- Kanban View -->
+    <record id="view_surgery_kanban" model="ir.ui.view">
+        <field name="name">hospital_system_surgery.kanban</field>
+        <field name="model">hospital_system.surgery</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="surgery_name"/>
+                <field name="surgery_type"/>
+                <field name="surgery_date"/>
+                <field name="start_time"/>
+                <field name="duration"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+
+                                <strong class="o_kanban_record_title">
+                                    <field name="surgery_name"/>
+                                </strong>
+
+                                <div class="mt-1">
+                                    Type:
+                                    <field name="surgery_type"/>
+                                </div>
+
+                                <div class="mt-1">
+                                    Date:
+                                    <field name="surgery_date"/>
+                                </div>
+
+                                <div class="mt-1">
+                                    Start Time:
+                                    <field name="start_time" widget="float_time"/>
+                                </div>
+
+                                <div class="mt-1">
+                                    Duration:
+                                    <field name="duration"/>
+                                </div>
+
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+   
+    <!-- Surgery Action -->
+    <record id="action_hospital_surgery" model="ir.actions.act_window">
+        <field name="name">Surgeries</field>
+        <field name="res_model">hospital_system.surgery</field>
+        <field name="view_mode">tree,form,kanban</field>
+    </record>
+
+    <!-- Tree View to Action -->
+    <record id="action_hospital_surgery_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_surgery_tree"/>
+        <field name="act_window_id" ref="action_hospital_surgery"/>
+    </record>
+
+    <!-- Form View to Action -->
+    <record id="action_hospital_surgery_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_surgery_form"/>
+        <field name="act_window_id" ref="action_hospital_surgery"/>
+    </record>
+
+    <!-- Kanban View to Action -->
+    <record id="action_hospital_surgery_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_surgery_kanban"/>
+        <field name="act_window_id" ref="action_hospital_surgery"/>
+    </record>
+<!--cron job to send surgery reminders-->
+<odoo>
+    <record id="ir_cron_surgery_reminders" model="ir.cron">
+        <field name="name">Hospital: Surgery Reminders</field>
+        <field name="model_id" ref="model_hospital_system_surgery"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_surgery_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
+</odoo>
