@@ -10,7 +10,7 @@ A comprehensive custom Odoo 17 module designed to streamline and automate hospit
 | 2 | **Patient Management** | Basmala |
 | 3 | **Billing & Accounting** | Clara |
 | 4 | **Doctor Management** | Emy |
-| 5 | **Laboratory Management & Maintenance** | Bassent |
+| 5 | **Laboratory ** | Bassent |
 | 6 | **Admission & Discharge Management** | Menna |
 | 7 | **Appointment Management** | Merna |
 
