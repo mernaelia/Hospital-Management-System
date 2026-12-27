@@ -19,7 +19,7 @@ Long description of module's purpose
     'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'account','mail'],
+    'depends': ['base', 'account', 'mail'],
 
     # always loaded
     'data': [
@@ -32,6 +32,7 @@ Long description of module's purpose
         'views/menu.xml',
         'data/appointment_sequence.xml',
         'views/appointment_views.xml',
+        'views/lab_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
