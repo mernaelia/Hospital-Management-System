@@ -22,28 +22,35 @@ Long description of module's purpose
     'depends': ['base', 'account','mail','portal','website'],
 
     # always loaded
-    'data': [
-        'security/ir.model.access.csv',
-        'views/admission_view.xml',
-        'data/doctor_sequence.xml',
-        'data/surgery_doctor_email_template.xml',
-        'data/surgery_patient_email_template.xml',
-        'wizard/surgery_details_wizard_views.xml',
-        'views/views.xml',
-        'views/templates.xml',
-        'views/portal_templates.xml',
-        'views/surgery_views.xml',
-        'views/doctor_views.xml',
-        'views/res_users_views.xml',
-        'views/patient_view.xml',
-        'data/patients_sequence.xml',
-        'data/appointment_sequence.xml',
-        'views/appointment_views.xml',
-        'views/lab_views.xml',
-        'views/billing_menu.xml',
-        'views/menu.xml',
+'data': [
+    'security/ir.model.access.csv',
 
-    ],
+    # Root Menu must load first
+    'views/menu_root.xml',
+
+    'views/admission_view.xml',
+    'data/doctor_sequence.xml',
+    'data/surgery_doctor_email_template.xml',
+    'data/surgery_patient_email_template.xml',
+
+    'wizard/surgery_details_wizard_views.xml',
+    'views/views.xml',
+    'views/templates.xml',
+    'views/portal_templates.xml',
+
+    'views/surgery_views.xml',
+    'views/doctor_views.xml',
+    'views/res_users_views.xml',
+    'views/patient_view.xml',
+
+    'data/patients_sequence.xml',
+    'data/appointment_sequence.xml',
+
+    'views/appointment_views.xml',
+    'views/lab_views.xml',
+    'views/billing_menu.xml',
+    'views/menu.xml',
+],
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',

@@ -1,7 +1,26 @@
-from datetime import timedelta
+from datetime import datetime, time, timedelta
+
+import pytz
 
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+
+
+class TimeSlot(models.Model):
+    _name = 'hospital_system.time.slot'
+    _description = 'Appointment Time Slot'
+    _order = 'hour'
+
+    name = fields.Char(required=True)
+    hour = fields.Float(required=True)
+
+    @api.model
+    def _generate_slots(self):
+        if not self.search_count([]):
+            self.create([
+                {'name': '%02d:%02d' % divmod(i * 30, 60), 'hour': i / 2}
+                for i in range(48)
+            ])
 
 
 class Appointment(models.Model):
@@ -17,9 +36,18 @@ class Appointment(models.Model):
     doctor_id = fields.Many2one(
         'hospital_system.doctor', string='Doctor',
         required=True, ondelete='restrict', tracking=True)
-    start = fields.Datetime(string='Start', required=True, tracking=True)
+    appointment_date = fields.Date(
+        string='Date', required=True, default=fields.Date.context_today, tracking=True)
+    slot_id = fields.Many2one(
+        'hospital_system.time.slot', string='Time', required=True, tracking=True)
+    available_slot_ids = fields.Many2many(
+        'hospital_system.time.slot', compute='_compute_available_slot_ids')
+    start = fields.Datetime(
+        string='Start', compute='_compute_start', store=True,
+        precompute=True, readonly=True, tracking=True)
     duration = fields.Float(string='Duration (Hours)', default=0.5, required=True)
-    end = fields.Datetime(string='End', compute='_compute_end', store=True)
+    end = fields.Datetime(
+        string='End', compute='_compute_end', store=True, precompute=True)
     reason = fields.Text(string='Reason for Visit')
     notes = fields.Text(string='Doctor Notes')
     state = fields.Selection([
@@ -32,12 +60,89 @@ class Appointment(models.Model):
         'account.move', string='Invoice', readonly=True, copy=False)
     invoice_state = fields.Selection(related='invoice_id.state', string='Invoice Status')
 
+    # ------------------------------------------------------------ availability
+    def _to_utc(self, day, hour):
+        """Hospital local date + float hour -> UTC datetime."""
+        tz = pytz.timezone(self.env.company.partner_id.tz or 'Africa/Cairo')
+        local = datetime.combine(day, time.min) + timedelta(minutes=round(hour * 60))
+        return tz.localize(local).astimezone(pytz.utc).replace(tzinfo=None)
+
+    def _works_at(self, doctor, day, hour, duration):
+        """True if the whole visit is inside the doctor's working hours."""
+        return any(
+            line.day == str(day.weekday())
+            and line.time_from <= hour
+            and hour + duration <= line.time_to + 0.001
+            for line in doctor.schedule_ids)
+
+    def _has_surgery(self, doctor, start, end):
+        surgeries = self.env['hospital_system.surgery'].search([
+            ('surgeon_id', '=', doctor.id),
+            ('status', '!=', 'cancelled'),
+            ('surgery_date', '>=', start.date() - timedelta(days=1)),
+            ('surgery_date', '<=', end.date() + timedelta(days=1)),
+        ])
+        for surgery in surgeries:
+            s_start = self._to_utc(surgery.surgery_date, surgery.start_time)
+            s_end = s_start + timedelta(minutes=surgery.duration)
+            if start < s_end and end > s_start:
+                return True
+        return False
+
+    @api.depends('doctor_id', 'appointment_date', 'duration')
+    def _compute_available_slot_ids(self):
+        slots = self.env['hospital_system.time.slot'].search([])
+        now = fields.Datetime.now()
+        for rec in self:
+            free = self.env['hospital_system.time.slot']
+            if rec.doctor_id and rec.appointment_date:
+                for slot in slots:
+                    if not rec._works_at(rec.doctor_id, rec.appointment_date,
+                                         slot.hour, rec.duration):
+                        continue
+                    start = rec._to_utc(rec.appointment_date, slot.hour)
+                    end = start + timedelta(hours=rec.duration)
+                    booked = self.search_count([
+                        ('id', '!=', rec._origin.id),
+                        ('doctor_id', '=', rec.doctor_id.id),
+                        ('state', '!=', 'cancelled'),
+                        ('start', '<', end),
+                        ('end', '>', start),
+                    ])
+                    if (start >= now and not booked
+                            and not rec._has_surgery(rec.doctor_id, start, end)):
+                        free |= slot
+            rec.available_slot_ids = free
+
+    @api.onchange('doctor_id', 'appointment_date', 'duration')
+    def _onchange_clear_slot(self):
+        if self.slot_id and self.slot_id not in self.available_slot_ids:
+            self.slot_id = False
+
+    # ------------------------------------------------------------ computes
+    @api.depends('appointment_date', 'slot_id')
+    def _compute_start(self):
+        for rec in self:
+            if rec.appointment_date and rec.slot_id:
+                rec.start = rec._to_utc(rec.appointment_date, rec.slot_id.hour)
+            else:
+                rec.start = False
+
     @api.depends('start', 'duration')
     def _compute_end(self):
         for rec in self:
             rec.end = rec.start + timedelta(hours=rec.duration) if rec.start else False
 
-    @api.constrains('doctor_id', 'patient_id', 'start', 'duration', 'state')
+    # ------------------------------------------------------------ constraints
+    @api.constrains('doctor_id', 'appointment_date', 'slot_id', 'duration')
+    def _check_working_hours(self):
+        for rec in self:
+            if not rec._works_at(rec.doctor_id, rec.appointment_date,
+                                 rec.slot_id.hour, rec.duration):
+                raise ValidationError('This time is outside the doctor\'s working hours.')
+
+    @api.constrains('doctor_id', 'patient_id', 'appointment_date', 'slot_id',
+                    'duration', 'state')
     def _check_conflicts(self):
         for rec in self:
             if rec.duration <= 0:
@@ -54,8 +159,10 @@ class Appointment(models.Model):
                 raise ValidationError('This doctor is busy at this time.')
             if self.search_count(same_time + [('patient_id', '=', rec.patient_id.id)]):
                 raise ValidationError('This patient has another appointment at this time.')
+            if rec._has_surgery(rec.doctor_id, rec.start, rec.end):
+                raise ValidationError('This doctor has a surgery at this time.')
 
-    @api.constrains('start')
+    @api.constrains('appointment_date', 'slot_id')
     def _check_start_not_past(self):
         # 5 minutes of grace so that walk-in patients can be booked "now"
         limit = fields.Datetime.now() - timedelta(minutes=5)
