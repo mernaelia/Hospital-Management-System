@@ -34,13 +34,14 @@ Long description of module's purpose
         'views/surgery_views.xml',
         'views/doctor_views.xml',
         'views/res_users_views.xml',
-        'views/menu.xml',
         'views/patient_view.xml',
         'data/patients_sequence.xml',
         'data/appointment_sequence.xml',
         'views/appointment_views.xml',
         'views/lab_views.xml',
         'views/billing_menu.xml',
+        'views/menu.xml',
+
     ],
     # only loaded in demonstration mode
     'demo': [

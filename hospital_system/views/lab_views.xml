@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-
     <!-- Laboratory Tree View -->
     <record id="view_hospital_lab_tree" model="ir.ui.view">
         <field name="name">hospital_system.lab.tree</field>

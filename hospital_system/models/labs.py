@@ -21,19 +21,19 @@ class HospitalLab(models.Model):
         ('other', 'Other'),
     ], string='Test Type', required=True, default='lab', tracking=True)
 
-    # patient_id = fields.Many2one(
-    #     'hospital_system.patient',
-    #     string='Patient',
-    #     required=True,
-    #     tracking=True
-    # )
+    patient_id = fields.Many2one(
+        'hospital_system.patient',
+        string='Patient',
+        required=True,
+        tracking=True
+    )
 
-    # doctor_id = fields.Many2one(
-    #     'hospital_system.doctor',
-    #     string='Doctor',
-    #     required=True,
-    #     tracking=True
-    # )
+    doctor_id = fields.Many2one(
+        'hospital_system.doctor',
+        string='Doctor',
+        required=True,
+        tracking=True
+    )
 
     test_date = fields.Date(
         string='Test Date',

@@ -9,3 +9,4 @@ from . import patient
 from . import admission
 from . import appointment
 from . import doctor_schedule
+from . import labs
