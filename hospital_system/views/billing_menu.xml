@@ -24,7 +24,7 @@
             </xpath>
         </field>
     </record>
-    <record id="view_patient_form_simple" model="ir.ui.view">
+    <!-- <record id="view_patient_form_simple" model="ir.ui.view">
         <field name="name">hospital_system.patient.form</field>
         <field name="model">hospital_system.patient</field>
         <field name="arch" type="xml">
@@ -49,7 +49,7 @@
                 </sheet>
             </form>
         </field>
-    </record>
+    </record> -->
 
 
     <record id="view_doctor_form_simple" model="ir.ui.view">
