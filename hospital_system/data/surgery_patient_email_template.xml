@@ -1,0 +1,47 @@
+<odoo>
+<record id="patient_surgery_email_template" model="mail.template">
+    <field name="name">Patient: Surgery Reminder</field>
+    <field name="model_id" ref="model_hospital_system_surgery"/>
+    <field name="subject">Surgery Reminder - {{ object.surgery_name }}</field>
+    <field name="email_to">{{ object.patient_id.email }}</field>
+
+    <field name="body_html" type="html">
+        <div>
+            <p>Dear Patient,</p>
+
+            <p>
+                This is a reminder that you have an upcoming surgery.
+            </p>
+
+            <p>
+                <strong>Surgery:</strong>
+                <t t-out="object.surgery_name"/>
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                <t t-out="object.surgery_date"/>
+            </p>
+
+            <p>
+                <strong>Start Time:</strong>
+                <t t-out="object.start_time"/>
+            </p>
+
+            <p>
+                <strong>Duration:</strong>
+                <t t-out="object.duration"/> Minutes
+            </p>
+
+            <p>
+                Please arrive at the hospital before your scheduled surgery time.
+            </p>
+
+            <p>
+                Best Regards,<br/>
+                Hospital Management System
+            </p>
+        </div>
+    </field>
+</record>
+</odoo>

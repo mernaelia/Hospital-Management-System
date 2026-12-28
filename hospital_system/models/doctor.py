@@ -1,9 +1,9 @@
 from email.policy import default
 
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 # from odoo.exceptions import UserError
 # from odoo.exceptions import AccessError, AccessError
-# from odoo.exceptions import ValidationError
 
 
 class Doctor(models.Model):
@@ -16,29 +16,75 @@ class Doctor(models.Model):
     name = fields.Char(string='Doctor Name', required=True,
                        index=True, tracking=True)
     image_1920 = fields.Image(string="Doctor Image",
-                    max_width=1920, max_height=1920)
+                              max_width=1920, max_height=1920)
     email = fields.Char(string='Email',
                         index=True, tracking=True)
     phone = fields.Char(string='Phone Number', tracking=True)
     mobile = fields.Char(string='Mobile Number', tracking=True)
     gender = fields.Selection([
-        ('male','Male'),
-        ('female','Female')
-    ], string='Gender',required=True)
+        ('male', 'Male'),
+        ('female', 'Female')
+    ], string='Gender', required=True)
     date_of_birth = fields.Date(string='Date of Birth', tracking=True)
     age = fields.Integer(string='Age', readonly=True)
     address = fields.Char(string='Address', tracking=True)
     city = fields.Char(string='City', tracking=True)
-    license_number = fields.Char(string="Doctor's License Number" , required=True )
+    license_number = fields.Char(
+        string="Doctor's License Number", required=True)
     date_joined = fields.Date(string='Date Joined',
                               default=fields.Date.today, readonly=True)
-    
+
     notes = fields.Text(string='Notes')
     active = fields.Boolean(string='Active', default=True)
-    
 
-    years_of_experience = fields.Integer(string='Years of Experience ', required=True, tracking=True)
-    qualification = fields.Char(string='Medical Qualifications' , required=True,tracking=True)
-    user_id = fields.Many2one('res.users', string='Related User', index=True)
+    years_of_experience = fields.Integer(
+        string='Years of Experience ', required=True, tracking=True)
+    qualification = fields.Char(
+        string='Medical Qualifications', required=True, tracking=True)
+    user_id = fields.Many2one(
+        'res.users', string='Related User', index=True, required=True, ondelete='restrict')
+    schedule_ids = fields.One2many(
+        'hospital_system.doctor.schedule',
+        'doctor_id',
+        string='Schedule'
+    )
+    doctor_code = fields.Char(
+        string='Doctor ID',
+        readonly=True,
+        copy=False,
+        default='New'
+    )
 
+    nurse_id = fields.Many2one(
+        'res.users',
+        string='Assigned Nurse',
+        domain=[('is_nurse', '=', True)],
+        ondelete='set null'
+    )
 
+    surgery_ids = fields.One2many(
+        'hospital_system.surgery',
+        'surgeon_id',
+        string='Surgeries'
+    )
+# -------------------------------billing fields
+    consultation_product_id = fields.Many2one(
+        'product.product', string='Consultation Service')
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('doctor_code', 'New') == 'New':
+                vals['doctor_code'] = self.env['ir.sequence'].next_by_code(
+                    'hospital_system.doctor'
+                ) 
+
+        return super().create(vals_list)
+
+    @api.constrains('nurse_id')
+    def _check_assigned_nurse(self):
+        for rec in self:
+            if rec.nurse_id and not rec.nurse_id.is_nurse:
+                raise ValidationError(
+                    'The assigned user must be a nurse.'
+                )

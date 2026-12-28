@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_appointment_tree" model="ir.ui.view">
+        <field name="name">hospital_system.appointment.tree</field>
+        <field name="model">hospital_system.appointment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="start"/>
+                <field name="duration" widget="float_time"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'confirmed'"
+                       decoration-success="state == 'done'"
+                       decoration-muted="state == 'cancelled'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_appointment_form" model="ir.ui.view">
+        <field name="name">hospital_system.appointment.form</field>
+        <field name="model">hospital_system.appointment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Mark as Done"
+                            class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice"
+                            invisible="state not in ('confirmed', 'done') or (invoice_id and invoice_state != 'cancel')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object"
+                                class="oe_stat_button" icon="fa-money"
+                                string="Invoice" invisible="not invoice_id"/>
+                    </div>
+                    <field name="invoice_id" invisible="1"/>
+                    <field name="invoice_state" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="patient_id" options="{'no_create': True}"
+                                   readonly="state in ('done', 'cancelled')"/>
+                            <field name="doctor_id" options="{'no_create': True}"
+                                   readonly="state in ('done', 'cancelled')"/>
+                        </group>
+                        <group>
+                            <field name="start" readonly="state in ('done', 'cancelled')"/>
+                            <field name="duration" widget="float_time"
+                                   readonly="state in ('done', 'cancelled')"/>
+                            <field name="end"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_appointment_calendar" model="ir.ui.view">
+        <field name="name">hospital_system.appointment.calendar</field>
+        <field name="model">hospital_system.appointment</field>
+        <field name="arch" type="xml">
+            <calendar string="Appointments" date_start="start" date_stop="end"
+                      color="doctor_id" mode="week">
+                <field name="patient_id"/>
+                <field name="doctor_id" filters="1"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_appointment_search" model="ir.ui.view">
+        <field name="name">hospital_system.appointment.search</field>
+        <field name="model">hospital_system.appointment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <filter name="today" string="Today"
+                        domain="[('start', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0, 0, 0)).to_utc()),
+                                 ('start', '&lt;', datetime.datetime.combine(context_today() + datetime.timedelta(days=1), datetime.time(0, 0, 0)).to_utc())]"/>
+                <filter name="confirmed" string="Confirmed"
+                        domain="[('state', '=', 'confirmed')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_doctor" string="Doctor"
+                            context="{'group_by': 'doctor_id'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hospital_appointments" model="ir.actions.act_window">
+        <field name="name">Appointments</field>
+        <field name="res_model">hospital_system.appointment</field>
+        <field name="view_mode">tree,calendar,form</field>
+    </record>
+
+    <menuitem id="menu_hospital_appointment" name="Appointments"
+              parent="menu_hospital_system_root"
+              action="action_hospital_appointments" sequence="2"/>
+</odoo>
