@@ -8,8 +8,8 @@ class Admission(models.Model):
     patient_id= fields.Char(string="Patient Name", required=True)
     admission_date = fields.Datetime(string="Admission Date", default=fields.Datetime.now, required=True)
     reason = fields.Text(string="Reason for Admission")
-    room_number = fields.Char(string="Room Number")
-    bed_number = fields.Char(string="Bed Number")
+    room_number = fields.Integer(string="Room Number")
+    bed_number = fields.Integer(string="Bed Number")
     discharge_date = fields.Datetime(string="Discharge Date")
     discharge_notes = fields.Text(string="Discharge Notes")
     state = fields.Selection([

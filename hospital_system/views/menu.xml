@@ -8,6 +8,13 @@
         <field name="view_mode">tree,form</field>
     </record>
 
+    <!-- Admission Action -->
+    <record id="action_admission" model="ir.actions.act_window">
+        <field name="name">Admissions</field>
+        <field name="res_model">hospital_system.admission</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
     <!-- Main Menu -->
     <menuitem id="menu_hospital_system_root"
               name="Hospital System"
@@ -18,6 +25,13 @@
               name="Doctors"
               parent="menu_hospital_system_root"
               action="action_hospital_doctor"
-              sequence="1"/>
+              sequence="10"/>
+
+    <menuitem id="menu_admission" 
+             name="Admissions"
+             parent="menu_hospital_system_root"
+             action="action_admission"
+             sequence="20"/>
+
 
 </odoo>
