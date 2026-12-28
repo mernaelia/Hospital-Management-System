@@ -4,3 +4,5 @@ access_doctor_user,doctor.user,model_hospital_system_doctor,,1,1,1,1
 access_hospital_system_patient,hospital_system.patient,model_hospital_system_patient,base.group_user,1,1,1,1
 access_hospital_admission,hospital.admission,model_hospital_system_admission,base.group_user,1,1,1,1
 access_hospital_appointment,hospital.appointment,model_hospital_system_appointment,base.group_user,1,1,1,1
+access_doctor_schedule_user,doctor.schedule.user,model_hospital_system_doctor_schedule,base.group_user,1,1,1,1
+access_surgery_details_wizard_user,surgery.details.wizard.user,model_hospital_system_surgery_details_wizard,base.group_user,1,0,1,1

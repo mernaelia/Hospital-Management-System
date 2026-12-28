@@ -16,11 +16,11 @@ class Surgery(models.Model):
     #      required=True
     # )
 
-    # surgeon_id = fields.Many2one(
-    #      'hospital_system.doctor',
-    #      string='Surgeon',
-    #      required=True
-    # )
+    surgeon_id = fields.Many2one(
+         'hospital_system.doctor',
+         string='Surgeon',
+         required=True
+    )
 
     # room_id = fields.Many2one(
     #      'hospital_system.room',
@@ -154,3 +154,28 @@ class Surgery(models.Model):
      for surgery in surgeries:
         # Send email here
         pass
+
+
+    def action_open_details_wizard(self):
+        self.ensure_one()
+
+        wizard = self.env['hospital_system.surgery.details.wizard'].create({
+            'surgery_name': self.surgery_name,
+            'patient_id': self.patient_id.id,
+            'doctor_id': self.doctor_id.id,
+            'surgery_type': self.surgery_type,
+            'surgery_date': self.surgery_date,
+            'start_time': self.start_time,
+            'duration': self.duration,
+            'room_number': self.room_number,
+            'status': self.status,
+        })
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Surgery Details',
+            'res_model': 'hospital_system.surgery.details.wizard',
+            'view_mode': 'form',
+            'res_id': wizard.id,
+            'target': 'new',
+        }
