@@ -1,0 +1,38 @@
+*   [33m3806ea8[m[33m ([m[1;35mrefs/stash[m[33m)[m On silvana: Save my local hospital changes
+[31m|[m[32m\[m  
+[31m|[m * [33m88e99b0[m index on silvana: 249cb41 Merge branch 'main' into silvana
+[31m|[m[31m/[m  
+[31m|[m * [33m2a28553[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32msilvana[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m [UPDATE] reorganize menu structure and add root menu definition
+[31m|[m *   [33md3df08f[m Merge pull request #12 from mernaelia/Menna
+[31m|[m [34m|[m[35m\[m  
+[31m|[m [34m|[m *   [33mb0691cb[m[33m ([m[1;31morigin/Menna[m[33m)[m Merge branch 'main' into Menna
+[31m|[m [34m|[m [36m|[m[34m\[m  
+[31m|[m [34m|[m [36m|[m[34m/[m  
+[31m|[m [34m|[m[34m/[m[36m|[m   
+[31m|[m * [36m|[m [33m4686a6b[m [UPDATE] restore menu.xml in manifest, add lab user access rights, and uncomment patient and doctor fields in lab model
+[31m|[m * [36m|[m   [33m378620f[m Merge pull request #11 from mernaelia/Basant
+[31m|[m [1;32m|[m[1;33m\[m [36m\[m  
+[31m|[m [1;32m|[m * [36m\[m   [33m1aeb87d[m[33m ([m[1;31morigin/Basant[m[33m)[m Merge branch 'main' into Basant
+[31m|[m [1;32m|[m [1;34m|[m[1;32m\[m [36m\[m  
+[31m|[m [1;32m|[m [1;34m|[m[1;32m/[m [36m/[m  
+[31m|[m [1;32m|[m[1;32m/[m[1;34m|[m [36m|[m   
+[31m|[m * [1;34m|[m [36m|[m   [33m172737a[m Merge pull request #10 from mernaelia/Emy
+[31m|[m [1;36m|[m[31m\[m [1;34m\[m [36m\[m  
+[31m|[m [1;36m|[m * [1;34m|[m [36m|[m [33m55714e3[m[33m ([m[1;31morigin/Emy[m[33m)[m [ADD] a portal user for doctor and the views updated the security file , added a new model doctor_schedule ,  added sequence for doctor code, added doctor and res_users views and wizard for doctor's surgeries , updated the surgery_views by adding a field in it and updated the model surgery by adding a field in it ,updated the doctor model by adding fields and methods in it
+[31m|[m * [31m|[m [1;34m|[m [36m|[m   [33m08e0486[m Merge pull request #9 from mernaelia/basmala-branch
+[31m|[m [31m|[m[33m\[m [31m\[m [1;34m\[m [36m\[m  
+[31m|[m [31m|[m [33m|[m[31m/[m [1;34m/[m [36m/[m  
+[31m|[m [31m|[m[31m/[m[33m|[m [1;34m|[m [36m|[m   
+[31m|[m [31m|[m * [1;34m|[m [36m|[m [33mc80ed1e[m[33m ([m[1;31morigin/basmala-branch[m[33m)[m - Add patient list, form, search and kanban views - Add automatic patient ID sequence (PAT/00001) - Add status workflow: Registered, Under Treatment, Admitted,   Discharged - Add chatter, activities and field tracking - Add Create Bill button and Bills smart button - Fix age calculation
+[31m|[m [31m|[m[31m/[m [1;34m/[m [36m/[m  
+[31m|[m * [1;34m|[m [36m|[m [33m3da764c[m Fix formatting of Laboratory entry in README
+[31m|[m * [1;34m|[m [36m|[m [33m2889508[m Update in README
+[31m|[m * [1;34m|[m [36m|[m [33m907535b[m Add invoice management features to appointment model and views
+[31m|[m * [1;34m|[m [36m|[m   [33m58f7801[m Merge pull request #8 from mernaelia/Basant
+[31m|[m [34m|[m[35m\[m [1;34m\[m [36m\[m  
+[31m|[m [34m|[m [35m|[m * [36m|[m [33m1895249[m labs updated + added lab view
+[31m|[m [34m|[m [35m|[m[35m/[m [36m/[m  
+[31m|[m [34m|[m * [36m/[m [33m2435297[m labs updated is done
+[31m|[m [34m|[m[34m/[m [36m/[m  
+[31m|[m * [36m|[m [33m17d9a41[m Refactor email templates for surgery reminders and update manifest references (fix errors in surgery module)
+[31m|[m * [36m|[m [33mbb690cd[m Add appointment model, views, and sequence for hospital management
