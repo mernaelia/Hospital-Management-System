@@ -21,10 +21,11 @@ class HospitalLab(models.Model):
         ('other', 'Other'),
     ], string='Test Type', required=True, default='lab', tracking=True)
 
-  # patient_id = fields.Many2one(
-    #      'hospital_system.patient',
-    #      string='Patient',
-    #      required=True
+    # patient_id = fields.Many2one(
+    #     'hospital_system.patient',
+    #     string='Patient',
+    #     required=True,
+    #     tracking=True
     # )
 
     # doctor_id = fields.Many2one(
@@ -40,13 +41,40 @@ class HospitalLab(models.Model):
         default=fields.Date.today
     )
 
+    # Laboratory Information
     normal_range = fields.Char(
         string='Normal Range'
+    )
+
+    unit = fields.Char(
+        string='Unit'
     )
 
     result = fields.Text(
         string='Test Result',
         tracking=True
+    )
+
+    # Radiology Information
+    body_part = fields.Selection([
+        ('head', 'Head'),
+        ('chest', 'Chest'),
+        ('abdomen', 'Abdomen'),
+        ('pelvis', 'Pelvis'),
+        ('spine', 'Spine'),
+        ('limbs', 'Limbs'),
+        ('other', 'Other'),
+    ], string='Body Part')
+
+    imaging_type = fields.Selection([
+        ('xray', 'X-Ray'),
+        ('ct', 'CT Scan'),
+        ('mri', 'MRI'),
+        ('ultrasound', 'Ultrasound'),
+    ], string='Imaging Type')
+
+    radiology_report = fields.Text(
+        string='Radiology Report'
     )
 
     state = fields.Selection([

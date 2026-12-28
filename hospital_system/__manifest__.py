@@ -39,6 +39,7 @@ Long description of module's purpose
         'data/patients_sequence.xml',
         'data/appointment_sequence.xml',
         'views/appointment_views.xml',
+        'views/lab_views.xml',
         'views/billing_menu.xml',
     ],
     # only loaded in demonstration mode
