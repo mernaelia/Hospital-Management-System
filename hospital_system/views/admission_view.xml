@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_admission_tree" model="ir.ui.view">
+        <field name="name">hospital_system.admission.tree</field>
+        <field name="model">hospital_system.admission</field>
+        <field name="arch" type="xml">
+            <tree string="Admissions">
+                <field name="patient_id"/>
+                <field name="admission_date"/>
+                <field name="room_number"/>
+                <field name="bed_number"/>
+                <field name="discharge_date"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'admitted'"
+                       decoration-muted="state == 'discharged'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_admission_form" model="ir.ui.view">
+        <field name="name">hospital_system.admission.form</field>
+        <field name="model">hospital_system.admission</field>
+        <field name="arch" type="xml">
+            <form string="Admission">
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,admitted,discharged"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="patient_id"/>
+                        <h1>
+                            <field name="patient_id" placeholder="Patient name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Admission">
+                            <field name="admission_date"/>
+                            <field name="room_number"/>
+                            <field name="bed_number"/>
+                        </group>
+                        <group string="Discharge" invisible="state == 'draft'">
+                            <field name="discharge_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Reason for Admission" name="reason">
+                            <field name="reason"/>
+                        </page>
+                        <page string="Discharge Notes" name="discharge_notes"
+                              invisible="state == 'draft'">
+                            <field name="discharge_notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_admission_search" model="ir.ui.view">
+        <field name="name">hospital_system.admission.search</field>
+        <field name="model">hospital_system.admission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id"/>
+                <field name="room_number"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="admitted" string="Admitted" domain="[('state', '=', 'admitted')]"/>
+                <filter name="discharged" string="Discharged" domain="[('state', '=', 'discharged')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    
+
+</odoo>

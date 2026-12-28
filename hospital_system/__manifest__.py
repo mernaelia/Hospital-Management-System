@@ -24,6 +24,7 @@ Long description of module's purpose
     # always loaded
     'data': [
         'security/ir.model.access.csv',
+        'views/admission_view.xml',
         'data/doctor_sequence.xml',
         'data/surgery_doctor_email_template.xml',
         'data/surgery_patient_email_template.xml',
