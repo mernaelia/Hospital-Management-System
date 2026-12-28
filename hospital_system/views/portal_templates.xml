@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- My Surgeries Card on Portal Home -->
+    <template id="portal_my_surgeries_home"
+              inherit_id="portal.portal_my_home"
+              priority="30">
+
+        <xpath expr="//*[@id='portal_client_category']" position="inside">
+
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My Surgeries</t>
+                <t t-set="url" t-value="'/my/surgeries'"/>
+                <t t-set="placeholder_count" t-value="'surgery_count'"/>
+            </t>
+
+        </xpath>
+
+    </template>
+
+    <!-- My Surgeries Page -->
+    <template id="portal_my_surgeries" name="My Surgeries">
+
+        <t t-call="portal.portal_layout">
+
+            <div class="container mt-4">
+
+                <h3>My Surgeries</h3>
+
+                <t t-if="surgeries">
+
+                    <div class="table-responsive mt-3">
+                        <table class="table table-striped">
+
+                            <thead>
+                                <tr>
+                                    <th>Surgery Name</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Start Time</th>
+                                    <th>Duration</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <t t-foreach="surgeries" t-as="surgery">
+                                    <tr>
+                                        <td>
+                                            <span t-field="surgery.surgery_name"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="surgery.surgery_type"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="surgery.surgery_date"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="surgery.start_time"
+                                                  t-options='{"widget": "float_time"}'/>
+                                        </td>
+                                        <td>
+                                            <span t-field="surgery.duration"/> minutes
+                                        </td>
+                                        <td>
+                                            <span t-field="surgery.status"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </t>
+
+                <t t-else="">
+                    <div class="alert alert-info mt-3">
+                        You currently have no surgeries.
+                    </div>
+                </t>
+
+            </div>
+
+        </t>
+
+    </template>
+
+</odoo>
