@@ -37,6 +37,7 @@ Long description of module's purpose
     'views/views.xml',
     'views/templates.xml',
     'views/portal_templates.xml',
+    'views/portal_appointment_templates.xml',
 
     'views/surgery_views.xml',
     'views/doctor_views.xml',
@@ -45,6 +46,7 @@ Long description of module's purpose
 
     'data/patients_sequence.xml',
     'data/appointment_sequence.xml',
+    'data/time_slot_data.xml',
 
     'views/appointment_views.xml',
     'views/lab_views.xml',

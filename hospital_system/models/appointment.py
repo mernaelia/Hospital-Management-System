@@ -59,6 +59,7 @@ class Appointment(models.Model):
     invoice_id = fields.Many2one(
         'account.move', string='Invoice', readonly=True, copy=False)
     invoice_state = fields.Selection(related='invoice_id.state', string='Invoice Status')
+    google_event_id = fields.Char(string='Google Calendar Event ID', readonly=True, copy=False)
 
     # ------------------------------------------------------------ availability
     def _to_utc(self, day, hour):
@@ -70,14 +71,15 @@ class Appointment(models.Model):
     def _works_at(self, doctor, day, hour, duration):
         """True if the whole visit is inside the doctor's working hours."""
         return any(
-            line.day == str(day.weekday())
-            and line.time_from <= hour
-            and hour + duration <= line.time_to + 0.001
+            line.day_of_week == str(day.weekday())
+            and line.start_time <= hour
+            and hour + duration <= line.end_time + 0.001
             for line in doctor.schedule_ids)
 
-    def _has_surgery(self, doctor, start, end):
+    def _has_surgery(self, record, start, end, field='surgeon_id'):
+        """True if the doctor (surgeon_id) or the patient (patient_id) has a surgery then."""
         surgeries = self.env['hospital_system.surgery'].search([
-            ('surgeon_id', '=', doctor.id),
+            (field, '=', record.id),
             ('status', '!=', 'cancelled'),
             ('surgery_date', '>=', start.date() - timedelta(days=1)),
             ('surgery_date', '<=', end.date() + timedelta(days=1)),
@@ -161,6 +163,8 @@ class Appointment(models.Model):
                 raise ValidationError('This patient has another appointment at this time.')
             if rec._has_surgery(rec.doctor_id, rec.start, rec.end):
                 raise ValidationError('This doctor has a surgery at this time.')
+            if rec._has_surgery(rec.patient_id, rec.start, rec.end, 'patient_id'):
+                raise ValidationError('This patient has a surgery at this time.')
 
     @api.constrains('appointment_date', 'slot_id')
     def _check_start_not_past(self):

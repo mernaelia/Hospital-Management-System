@@ -57,7 +57,14 @@
                                    readonly="state in ('done', 'cancelled')"/>
                         </group>
                         <group>
-                            <field name="start" readonly="state in ('done', 'cancelled')"/>
+                            <field name="available_slot_ids" invisible="1"/>
+                            <field name="appointment_date"
+                                   readonly="state in ('done', 'cancelled')"/>
+                            <field name="slot_id"
+                                   domain="[('id', 'in', available_slot_ids)]"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   readonly="state in ('done', 'cancelled')"/>
+                            <field name="start"/>
                             <field name="duration" widget="float_time"
                                    readonly="state in ('done', 'cancelled')"/>
                             <field name="end"/>
@@ -82,7 +89,7 @@
         <field name="model">hospital_system.appointment</field>
         <field name="arch" type="xml">
             <calendar string="Appointments" date_start="start" date_stop="end"
-                      color="doctor_id" mode="week">
+                      color="doctor_id" mode="week" quick_create="0">
                 <field name="patient_id"/>
                 <field name="doctor_id" filters="1"/>
                 <field name="state"/>
