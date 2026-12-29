@@ -113,13 +113,18 @@
                         <group>
                             <field name="surgery_type"/>
                             <field name="surgery_date"/>
-                            <field name="surgeon_id"/>
                         </group>
 
                         <group>
                             <field name="start_time" widget="float_time"/>
                             <field name="duration"/>
                             <field name="end_datetime"/>
+                        </group>
+                        
+                         <group>
+                            <field name="surgeon_id"/>
+                            <field name="patient_id"/>
+                            <field name="nurse_id"/>
                         </group>
                     </group>
 
@@ -233,7 +238,7 @@
         <field name="act_window_id" ref="action_hospital_surgery"/>
     </record>
 <!--cron job to send surgery reminders-->
-<odoo>
+
     <record id="ir_cron_surgery_reminders" model="ir.cron">
         <field name="name">Hospital: Surgery Reminders</field>
         <field name="model_id" ref="model_hospital_system_surgery"/>
@@ -245,5 +250,5 @@
         <field name="doall" eval="False"/>
         <field name="active" eval="True"/>
     </record>
-</odoo>
+   
 </odoo>
