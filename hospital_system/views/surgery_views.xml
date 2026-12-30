@@ -9,9 +9,8 @@
             <tree>
                 <field name="surgery_name"/>
                 <field name="surgery_type"/>
-                <field name="surgery_date"/>
+                <field name="start_datetime"/>
                 <field name="surgeon_id"/>
-                <field name="start_time" widget="float_time"/>
                 <field name="duration"/>
                 <field name="end_datetime"/>
                 <field name="status" widget="badge"/>
@@ -68,94 +67,133 @@
     </record>
 
     <!-- Form View -->
-    <record id="view_surgery_form" model="ir.ui.view">
-        <field name="name">hospital_system_surgery.form</field>
-        <field name="model">hospital_system.surgery</field>
-        <field name="arch" type="xml">
-            <form>
-                <header>
-                    <button name="action_start"
-                            string="Start"
-                            type="object"
-                            class="btn-primary"
-                            invisible="status != 'scheduled'"/>
+<record id="view_surgery_form" model="ir.ui.view">
+    <field name="name">hospital_system_surgery.form</field>
+    <field name="model">hospital_system.surgery</field>
+    <field name="arch" type="xml">
 
-                    <button name="action_complete"
-                            string="Complete"
-                            type="object"
-                            class="btn-primary"
-                            invisible="status != 'in_progress'"/>
+        <form>
 
-                    <button name="action_cancel"
-                            string="Cancel"
-                            type="object"
-                            invisible="status not in ('scheduled', 'in_progress')"/>
+            <header>
 
-                    <button name="action_reschedule"
-                            string="Reschedule"
-                            type="object"
-                            invisible="status != 'cancelled'"/>
+                <button name="action_start"
+                        string="Start"
+                        type="object"
+                        class="btn-primary"
+                        invisible="status != 'scheduled'"/>
 
-                    <field name="status"
-                           widget="statusbar"
-                           statusbar_visible="scheduled,in_progress,completed"/>
-                </header>
+                <button name="action_complete"
+                        string="Complete"
+                        type="object"
+                        class="btn-primary"
+                        invisible="status != 'in_progress'"/>
 
-                <sheet>
-                    <div class="oe_title">
-                        <h1>
-                            <field name="surgery_name"
-                                   placeholder="Surgery Name"/>
-                        </h1>
-                    </div>
+                <button name="action_cancel"
+                        string="Cancel"
+                        type="object"
+                        invisible="status not in ('scheduled', 'in_progress')"/>
 
-                    <group>
-                        <group>
-                            <field name="surgery_type"/>
-                            <field name="surgery_date"/>
-                        </group>
+                <button name="action_reschedule"
+                        string="Reschedule"
+                        type="object"
+                        invisible="status != 'cancelled'"/>
 
-                        <group>
-                            <field name="start_time" widget="float_time"/>
-                            <field name="duration"/>
-                            <field name="end_datetime"/>
-                        </group>
-                        
-                         <group>
-                            <field name="surgeon_id"/>
-                            <field name="patient_id"/>
-                            <field name="nurse_id"/>
-                        </group>
-                    </group>
+                <field name="status"
+                       widget="statusbar"
+                       statusbar_visible="scheduled,in_progress,completed"/>
+                <button name="action_open_details_wizard"
+        type="object"
+        string="Surgery Details"
+        class="btn-primary"/>
+            </header>
 
-                    <group>
-                        <field name="cancellation_reason"
-                               invisible="status == 'completed'"
-                               readonly="status == 'cancelled'"/>
-                    </group>
+            <sheet>
 
-                    <notebook>
-                        <page string="Description">
-                            <field name="description"/>
-                        </page>
-
-                        <page string="Notes">
-                            <field name="notes"/>
-                        </page>
-                    </notebook>
-                </sheet>
-                    
-                <!-- Chatter -->
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
+                <div class="oe_title mb-4">
+                    <h1>
+                        <field name="surgery_name"
+                               placeholder="Surgery Name"/>
+                    </h1>
                 </div>
 
-            </form>
-        </field>
-    </record>
-        
+                <group>
+
+                    <group string="Surgery Details">
+
+                        <field name="surgery_type"
+                               class="mb-3"/>
+
+                        <field name="start_datetime"
+                               class="mb-3"/>
+
+                        <field name="duration"
+                               class="mb-3"/>
+
+                        <field name="end_datetime"
+                               readonly="1"
+                               class="mb-3"/>
+
+                    </group>
+
+                    <group string="Medical Team">
+
+                        <field name="surgeon_id"
+                               class="mb-3"/>
+
+                        <field name="patient_id"
+                               class="mb-3"/>
+
+                        <field name="nurse_id"
+                               class="mb-3"/>
+
+                    </group>
+
+                </group>
+
+                <separator string="Cancellation Details"
+                           class="mt-4 mb-3"
+                           invisible="status == 'completed'"/>
+
+                <group invisible="status == 'completed'">
+
+                    <field name="cancellation_reason"
+                           nolabel="1"
+                           readonly="status == 'cancelled'"/>
+
+                </group>
+
+                <separator string="Additional Information"
+                           class="mt-4 mb-3"/>
+
+                <notebook>
+
+                    <page string="Description">
+
+                        <group>
+                            <field name="description"
+                                   nolabel="1"
+                                   placeholder="Enter surgery description..."
+                                   class="w-100"/>
+                        </group>
+
+                    </page>
+
+                </notebook>
+
+            </sheet>
+
+            <div class="oe_chatter">
+
+                <field name="message_follower_ids"/>
+                <field name="activity_ids"/>
+                <field name="message_ids"/>
+
+            </div>
+
+        </form>
+
+    </field>
+</record>
 
     <!-- Kanban View -->
     <record id="view_surgery_kanban" model="ir.ui.view">
@@ -165,9 +203,8 @@
             <kanban>
                 <field name="surgery_name"/>
                 <field name="surgery_type"/>
-                <field name="surgery_date"/>
+                <field name="start_datetime"/>
                 <field name="surgeon_id"/>
-                <field name="start_time"/>
                 <field name="duration"/>
 
                 <templates>
@@ -190,8 +227,8 @@
                                 </div>
 
                                 <div class="mt-1">
-                                    Start Time:
-                                    <field name="start_time" widget="float_time"/>
+                                    Start:
+                                    <field name="start_datetime"/>
                                 </div>
 
                                 <div class="mt-1">

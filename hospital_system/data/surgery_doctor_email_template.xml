@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
     <record id="doctor_surgery_email_template" model="mail.template">
         <field name="name">Doctor: Surgery Reminder</field>
         <field name="model_id" ref="model_hospital_system_surgery"/>
         <field name="subject">Surgery Reminder - {{ object.surgery_name }}</field>
-        <field name="email_to">{{ object.doctor_id.email }}</field>
+        <field name="email_to">{{ object.surgeon_id.email or '' }}</field>
+
         <field name="body_html" type="html">
             <div>
                 <p>Dear Doctor,</p>
@@ -19,12 +19,13 @@
 
                 <p>
                     <strong>Date:</strong>
-                    <t t-out="object.surgery_date"/>
+                    <span t-field="object.start_datetime"
+                          t-options='{"widget": "date"}'/>
                 </p>
 
                 <p>
                     <strong>Start Time:</strong>
-                    <t t-out="object.start_time"/>
+                    <span t-out="format_datetime(object.start_datetime, dt_format='hh:mm a')"/>
                 </p>
 
                 <p>
