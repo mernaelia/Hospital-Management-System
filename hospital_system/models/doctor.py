@@ -12,6 +12,14 @@ class Doctor(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'name asc'
 
+    # === Constraints ===
+    _sql_constraints = [
+        ('unique_doctor_user', 'UNIQUE(user_id)',
+         'A user can only be linked to one doctor.'),
+        ('unique_doctor_license', 'UNIQUE(license_number)',
+         'The license number must be unique.'),
+    ]
+
     # === CORE FIELDS ===
     name = fields.Char(string='Doctor Name', required=True,
                        index=True, tracking=True)
@@ -26,7 +34,8 @@ class Doctor(models.Model):
         ('female', 'Female')
     ], string='Gender', required=True)
     date_of_birth = fields.Date(string='Date of Birth', tracking=True)
-    age = fields.Integer(string='Age', readonly=True)
+    age = fields.Integer(
+        string='Age', compute='_compute_age', readonly=True, store=True)
     address = fields.Char(string='Address', tracking=True)
     city = fields.Char(string='City', tracking=True)
     license_number = fields.Char(
@@ -77,7 +86,7 @@ class Doctor(models.Model):
             if vals.get('doctor_code', 'New') == 'New':
                 vals['doctor_code'] = self.env['ir.sequence'].next_by_code(
                     'hospital_system.doctor'
-                ) 
+                )
 
         return super().create(vals_list)
 
@@ -88,3 +97,13 @@ class Doctor(models.Model):
                 raise ValidationError(
                     'The assigned user must be a nurse.'
                 )
+
+    @api.depends('date_of_birth')
+    def _compute_age(self):
+        for record in self:
+            if record.date_of_birth:
+                today = fields.Date.today()
+                record.age = (today.year - record.date_of_birth.year - ((today.month,
+                              today.day) < (record.date_of_birth.month, record.date_of_birth.day)))
+            else:
+                record.age = 0
