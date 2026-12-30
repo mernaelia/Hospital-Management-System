@@ -34,6 +34,7 @@
                     <button name="action_admit" string="Admit" type="object" class="oe_highlight" invisible="state == 'admitted'"/>
                     <button name="action_discharge" string="Discharge" type="object" invisible="state not in ('treatment', 'admitted')"/>
                     <field name="state" widget="statusbar" statusbar_visible="registered,treatment,admitted,discharged"/>
+                    <button name="action_grant_portal_access" string="Grant Portal Access" type="object" groups="base.group_partner_manager"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">

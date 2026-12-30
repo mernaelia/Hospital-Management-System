@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 
 
 class Patient(models.Model):
@@ -38,6 +39,13 @@ class Patient(models.Model):
 
     def action_discharge(self):
         self.write({'state': 'discharged'})
+
+    def action_grant_portal_access(self):
+        self.ensure_one()
+        if not self.email:
+            raise UserError('Add an email to the patient first.')
+        return self.env['portal.wizard'].with_context(
+            default_partner_ids=self.partner_id.ids).action_open_wizard()
 
     @api.depends('date_of_birth')
     def _compute_age(self):
