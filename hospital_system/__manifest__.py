@@ -44,6 +44,7 @@ Long description of module's purpose
     'views/doctor_views.xml',
     'views/res_users_views.xml',
     'views/patient_view.xml',
+    'views/portal_patient_templates.xml',
 
     'data/patients_sequence.xml',
     'data/appointment_sequence.xml',
