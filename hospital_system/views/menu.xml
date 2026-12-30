@@ -16,13 +16,7 @@
         <field name="domain">[('move_type', '=', 'out_invoice'), ('is_hospital_bill', '=', True)]</field>
         <field name="context">{'default_move_type': 'out_invoice', 'default_is_hospital_bill': True}</field>
     </record>
-     <!-- Laboratory Action -->
-    <record id="action_hospital_lab" model="ir.actions.act_window">
-        <field name="name">Laboratory</field>
-        <field name="res_model">hospital_system.lab</field>
-        <field name="view_mode">tree,form,kanban</field>
-        <field name="search_view_id" ref="view_hospital_lab_search"/>
-    </record>
+   
 
     <!-- Menus -->
     <menuitem id="menu_hospital_system_root" name="Hospital System" sequence="10"/>

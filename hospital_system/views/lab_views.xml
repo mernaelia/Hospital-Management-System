@@ -22,7 +22,6 @@
         </field>
     </record>
 
-
     <!-- Laboratory Form View -->
     <record id="view_hospital_lab_form" model="ir.ui.view">
         <field name="name">hospital_system.lab.form</field>

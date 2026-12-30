@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+   <record id="group_hospital_lab_requester" model="res.groups">
+        <field name="name">Laboratory Requester</field>
+        <field name="category_id" ref="module_category_hospital_lab"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Laboratory Technician Group -->
+    <record id="group_hospital_lab_technician" model="res.groups">
+        <field name="name">Laboratory Technician</field>
+        <field name="category_id" ref="module_category_hospital_lab"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+</odoo>
