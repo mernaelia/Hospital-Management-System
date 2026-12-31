@@ -77,9 +77,12 @@ class Patient(models.Model):
 
     # ------------------------------- billing fields
 
-    invoice_ids = fields.One2many('account.move', 'patient_id', string='Bills')
-    invoice_count = fields.Integer(compute='_compute_billing')
-    outstanding_balance = fields.Float(compute='_compute_billing')
+    invoice_ids = fields.One2many(
+        'account.move', 'patient_id', string='Bills', groups="account.group_account_invoice")
+    invoice_count = fields.Integer(
+        compute='_compute_billing', groups="account.group_account_invoice")
+    outstanding_balance = fields.Float(
+        compute='_compute_billing', groups="account.group_account_invoice")
 
     @api.depends('invoice_ids.amount_residual', 'invoice_ids.state', 'invoice_ids.move_type')
     def _compute_billing(self):
