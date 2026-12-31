@@ -97,7 +97,7 @@
 
     <!-- Internal Doctor: Own Doctor Record -->
 
-    <record id="rule_doctor_own_record" model="ir.rule">
+    <!-- <record id="rule_doctor_own_record" model="ir.rule">
         <field name="name">Doctor: Own Record Only</field>
         <field name="model_id"
                ref="model_hospital_system_doctor"/>
@@ -110,11 +110,11 @@
         <field name="perm_write" eval="True"/>
         <field name="perm_create" eval="True"/>
         <field name="perm_unlink" eval="True"/>
-    </record>
+    </record> -->
 
 
     <!-- Portal Doctor: Own Doctor Record (Read Only) -->
-
+<!-- 
     <record id="rule_portal_doctor_own_record" model="ir.rule">
         <field name="name">Portal Doctor: Own Record Only</field>
         <field name="model_id"
@@ -128,12 +128,12 @@
         <field name="perm_write" eval="False"/>
         <field name="perm_create" eval="False"/>
         <field name="perm_unlink" eval="False"/>
-    </record>
+    </record> -->
 
 
     <!-- Doctor Schedule Record Rule          -->
 
-    <record id="rule_doctor_own_schedule" model="ir.rule">
+    <!-- <record id="rule_doctor_own_schedule" model="ir.rule">
         <field name="name">Doctor: Own Schedule Only</field>
         <field name="model_id"
                ref="model_hospital_system_doctor_schedule"/>
@@ -146,7 +146,7 @@
         <field name="perm_write" eval="True"/>
         <field name="perm_create" eval="True"/>
         <field name="perm_unlink" eval="True"/>
-    </record>
+    </record> -->
 
 
     <!-- Surgery Record Rule                  -->
