@@ -1,8 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_hospital_system_surgery,hospital_system.surgery,model_hospital_system_surgery,base.group_user,1,1,1,1
-access_doctor_staff,doctor.staff,model_hospital_system_doctor,hospital_system.group_hospital_staff,1,0,0,0
-access_doctor_manager,doctor.manager,model_hospital_system_doctor,hospital_system.group_hospital_manager,1,1,1,1
-access_doctor_portal,doctor.portal,model_hospital_system_doctor,hospital_system.group_hospital_portal_doctor,1,0,0,0
+access_hospital_doctor,hospital_system.doctor,model_hospital_system_doctor,base.group_user,1,1,1,1
 access_hospital_system_patient,hospital_system.patient,model_hospital_system_patient,base.group_user,1,1,1,1
 access_hospital_admission,hospital.admission,model_hospital_system_admission,base.group_user,1,1,1,1
 access_hospital_appointment,hospital.appointment,model_hospital_system_appointment,base.group_user,1,1,1,1

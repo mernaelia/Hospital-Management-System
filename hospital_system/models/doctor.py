@@ -76,6 +76,11 @@ class Doctor(models.Model):
         'surgeon_id',
         string='Surgeries'
     )
+
+    surgery_count = fields.Integer(
+        string='Surgeries',
+        compute='_compute_surgery_count'
+    )
 # -------------------------------billing fields
     consultation_product_id = fields.Many2one(
         'product.product', string='Consultation Service')
@@ -107,3 +112,33 @@ class Doctor(models.Model):
                               today.day) < (record.date_of_birth.month, record.date_of_birth.day)))
             else:
                 record.age = 0
+
+    @api.depends('surgery_ids')
+    def _compute_surgery_count(self):
+        for rec in self:
+            rec.surgery_count = len(rec.surgery_ids)
+
+
+    def action_view_surgeries(self):
+        self.ensure_one()
+
+        surgeries = self.surgery_ids
+
+        if len(surgeries) == 1:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Surgeries',
+                'res_model': 'hospital_system.surgery',
+                'view_mode': 'form',
+                'res_id': surgeries.id,
+                'target': 'current',
+            }
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Surgeries',
+            'res_model': 'hospital_system.surgery',
+            'view_mode': 'tree,form',
+            'domain': [('surgeon_id', '=', self.id)],
+            'target': 'current',
+        }
