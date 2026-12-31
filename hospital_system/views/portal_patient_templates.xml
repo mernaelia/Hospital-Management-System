@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="portal_my_patient_home" inherit_id="portal.portal_my_home" priority="32">
+        <xpath expr="//*[@id='portal_client_category']" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My Medical File</t>
+                <t t-set="url" t-value="'/my/patient'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_patient" name="My Medical File">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+                <h3>My Medical File</h3>
+
+                <div t-if="not patient" class="alert alert-info">
+                    Your account is not linked to a patient file.
+                </div>
+
+                <table t-else="" class="table table-striped mt-3">
+                    <tbody>
+                        <tr><th>Patient ID</th><td><span t-field="patient.patient_code"/></td></tr>
+                        <tr><th>Name</th><td><span t-field="patient.name"/></td></tr>
+                        <tr><th>Phone</th><td><span t-field="patient.phone"/></td></tr>
+                        <tr><th>Email</th><td><span t-field="patient.email"/></td></tr>
+                        <tr><th>Date of Birth</th><td><span t-field="patient.date_of_birth"/></td></tr>
+                        <tr><th>Age</th><td><span t-out="patient.age if patient.date_of_birth else ''"/></td></tr>
+                        <tr><th>Gender</th><td><span t-field="patient.gender"/></td></tr>
+                        <tr><th>Blood Type</th><td><span t-field="patient.blood_type"/></td></tr>
+                        <tr><th>Allergies</th><td><span t-field="patient.allergies"/></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+</odoo>

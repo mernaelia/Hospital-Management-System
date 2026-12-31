@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 
 
 class Patient(models.Model):
@@ -35,9 +36,33 @@ class Patient(models.Model):
 
     def action_admit(self):
         self.write({'state': 'admitted'})
+        return self._open_admission()
 
     def action_discharge(self):
         self.write({'state': 'discharged'})
+        return self._open_admission()
+
+    def _open_admission(self):
+        self.ensure_one()
+        admission = self.env['hospital_system.admission'].search([
+            ('patient_id', '=', self.id),
+            ('state', '!=', 'discharged'),
+        ], order='admission_date desc', limit=1)
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Admission',
+            'res_model': 'hospital_system.admission',
+            'view_mode': 'form',
+            'res_id': admission.id,
+            'context': {'default_patient_id': self.id},
+        }
+
+    def action_grant_portal_access(self):
+        self.ensure_one()
+        if not self.email:
+            raise UserError('Add an email to the patient first.')
+        return self.env['portal.wizard'].with_context(
+            default_partner_ids=self.partner_id.ids).action_open_wizard()
 
     @api.depends('date_of_birth')
     def _compute_age(self):
@@ -52,9 +77,12 @@ class Patient(models.Model):
 
     # ------------------------------- billing fields
 
-    invoice_ids = fields.One2many('account.move', 'patient_id', string='Bills')
-    invoice_count = fields.Integer(compute='_compute_billing')
-    outstanding_balance = fields.Float(compute='_compute_billing')
+    invoice_ids = fields.One2many(
+        'account.move', 'patient_id', string='Bills', groups="account.group_account_invoice")
+    invoice_count = fields.Integer(
+        compute='_compute_billing', groups="account.group_account_invoice")
+    outstanding_balance = fields.Float(
+        compute='_compute_billing', groups="account.group_account_invoice")
 
     @api.depends('invoice_ids.amount_residual', 'invoice_ids.state', 'invoice_ids.move_type')
     def _compute_billing(self):
