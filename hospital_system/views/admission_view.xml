@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- List view: the table of all admissions -->
     <record id="view_admission_tree" model="ir.ui.view">
         <field name="name">hospital_system.admission.tree</field>
         <field name="model">hospital_system.admission</field>
         <field name="arch" type="xml">
             <tree string="Admissions">
                 <field name="patient_id"/>
+                <field name="doctor_id"/>
                 <field name="admission_date"/>
                 <field name="room_number"/>
                 <field name="bed_number"/>
                 <field name="discharge_date"/>
+                <!-- Coloured status badge: blue, green or grey -->
                 <field name="state" widget="badge"
                        decoration-info="state == 'draft'"
                        decoration-success="state == 'admitted'"
@@ -19,32 +22,45 @@
         </field>
     </record>
 
+    <!-- Form view: one admission record -->
     <record id="view_admission_form" model="ir.ui.view">
         <field name="name">hospital_system.admission.form</field>
         <field name="model">hospital_system.admission</field>
         <field name="arch" type="xml">
             <form string="Admission">
+                <!-- Header: action buttons and status bar -->
                 <header>
+                    <!-- Each button calls the Python method with the same name -->
+                    <button name="action_admit" type="object" string="Admit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_discharge" type="object" string="Discharge"
+                            class="btn-primary" invisible="state != 'admitted'"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,admitted,discharged"/>
                 </header>
                 <sheet>
+                    <!-- Title: the patient, locked after draft -->
                     <div class="oe_title">
                         <label for="patient_id"/>
                         <h1>
-                            <field name="patient_id" placeholder="Patient name"/>
+                            <field name="patient_id" placeholder="Select a patient"
+                                   readonly="state != 'draft'"/>
                         </h1>
                     </div>
                     <group>
+                        <!-- Left column: admission details -->
                         <group string="Admission">
-                            <field name="admission_date"/>
-                            <field name="room_number"/>
-                            <field name="bed_number"/>
+                            <field name="doctor_id" readonly="state == 'discharged'"/>
+                            <field name="admission_date" readonly="state != 'draft'"/>
+                            <field name="room_number" readonly="state == 'discharged'"/>
+                            <field name="bed_number" readonly="state == 'discharged'"/>
                         </group>
+                        <!-- Right column: hidden while the record is a draft -->
                         <group string="Discharge" invisible="state == 'draft'">
-                            <field name="discharge_date"/>
+                            <field name="discharge_date" readonly="state == 'discharged'"/>
                         </group>
                     </group>
+                    <!-- Tabs for the longer text fields -->
                     <notebook>
                         <page string="Reason for Admission" name="reason">
                             <field name="reason"/>
@@ -55,27 +71,37 @@
                         </page>
                     </notebook>
                 </sheet>
+                <!-- Chatter: followers, activities and message history -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
 
+    <!-- Search view: search fields, filters and grouping -->
     <record id="view_admission_search" model="ir.ui.view">
         <field name="name">hospital_system.admission.search</field>
         <field name="model">hospital_system.admission</field>
         <field name="arch" type="xml">
             <search>
+                <!-- Fields you can type into the search bar -->
                 <field name="patient_id"/>
+                <field name="doctor_id"/>
                 <field name="room_number"/>
+                <!-- Quick filters by status -->
                 <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
                 <filter name="admitted" string="Admitted" domain="[('state', '=', 'admitted')]"/>
                 <filter name="discharged" string="Discharged" domain="[('state', '=', 'discharged')]"/>
+                <!-- Group By options -->
                 <group expand="0" string="Group By">
                     <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/>
                 </group>
             </search>
         </field>
     </record>
-
-    
 
 </odoo>
