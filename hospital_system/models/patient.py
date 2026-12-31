@@ -36,9 +36,26 @@ class Patient(models.Model):
 
     def action_admit(self):
         self.write({'state': 'admitted'})
+        return self._open_admission()
 
     def action_discharge(self):
         self.write({'state': 'discharged'})
+        return self._open_admission()
+
+    def _open_admission(self):
+        self.ensure_one()
+        admission = self.env['hospital_system.admission'].search([
+            ('patient_id', '=', self.id),
+            ('state', '!=', 'discharged'),
+        ], order='admission_date desc', limit=1)
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Admission',
+            'res_model': 'hospital_system.admission',
+            'view_mode': 'form',
+            'res_id': admission.id,
+            'context': {'default_patient_id': self.id},
+        }
 
     def action_grant_portal_access(self):
         self.ensure_one()
